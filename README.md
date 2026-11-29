@@ -1,15 +1,28 @@
-# WiFi Portal
+# Tambayan WiFi Portal
 
-A modern, responsive WiFi captive portal built with React, TypeScript, Vite, and Tailwind CSS.
+A captive portal WiFi management system with client connection flow and admin dashboard.
 
-## Features
+## Flow
 
-- 🎨 **Beautiful UI** - Modern glassmorphism design with animated backgrounds
-- 📱 **Responsive** - Works on all device sizes
-- 🔐 **Terms of Service** - Users must accept terms before connecting
-- ⚡ **Connection Animation** - Smooth connecting progress with steps
-- 📊 **Network Stats** - Displays connection speed, latency, and user count
-- 🎯 **Multi-step Flow** - Welcome → Terms → Connecting → Connected
+### 1. Client Connects (Phone)
+- Joins Tambayan WiFi (open network)
+- Captive portal opens
+- Taps "Connect"
+- Camera opens to scan counter QR code
+- If QR valid → request sent with code (e.g., A-0427)
+- Shows code to staff while waiting for approval
+
+### 2. Admin Decides (Dashboard)
+- New request appears with code + device + MAC address
+- Admin picks time plan paid for (1 hr / 3 hrs / 1 day)
+- If paid → Accept
+- If not → Decline
+
+### 3. Client Result (Phone)
+- **Approved**: Connected with countdown timer
+- **Declined**: Option to pay and retry or leave
+- **Time ran out**: Session ended, can reconnect
+- **Admin disconnect**: Staff can manually disconnect
 
 ## Tech Stack
 
@@ -22,22 +35,14 @@ A modern, responsive WiFi captive portal built with React, TypeScript, Vite, and
 ## Getting Started
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
+npm run dev    # Development
+npm run build  # Production build
 ```
 
-## Pages
+## Views
 
-1. **Welcome Page** - Network info, signal strength, and name input
-2. **Terms Page** - Acceptable use policy and terms of service
-3. **Connecting Page** - Animated connection progress
-4. **Connected Page** - Connection stats and network details
+Toggle between **Client** and **Admin** views using the top navigation bar to simulate the full flow.
 
 ## License
 
